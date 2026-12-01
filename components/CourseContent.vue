@@ -10,7 +10,7 @@ function setPreviewModal(lesson) {
 </script>
 
 <template>
-  <LazyUModal
+  <UModal
     v-model="previewModal"
     :ui="{
       base: 'font-Exo',
@@ -43,7 +43,7 @@ function setPreviewModal(lesson) {
         </iframe>
       </div>
     </div>
-  </LazyUModal>
+  </UModal>
   <UAccordion
     :items="modules"
     :ui="{
