@@ -1,5 +1,5 @@
 <script setup>
-const features = ref([
+const features = [
   {
     title: "Basics of Nuxt",
     description:
@@ -26,10 +26,11 @@ const features = ref([
   {
     title: "Project Building",
     description:
-      "Apply your knowledge by creating two applications, including a full-stack app using Nuxt, Supabase, and Stripe.",
+      "Apply your knowledge by creating two applications, including a full-stack app using Nuxt, Supabase, and Stripe. The course is also being updated to support the latest versions of Nuxt and Nuxt UI.",
     image: "/nuxt-course-project-building.png",
+    badge: "Updates Coming",
   },
-]);
+];
 </script>
 
 <template>
@@ -63,6 +64,8 @@ const features = ref([
             format="webp"
             class="rounded-md"
             :src="feature.image"
+            :alt="`${feature.title} course preview`"
+            loading="lazy"
           />
           <AdvancedFeatures v-else />
         </div>
@@ -74,7 +77,7 @@ const features = ref([
             <h3 class="text-wrap-balance text-3xl font-medium lg:text-4xl">
               {{ feature.title }}
             </h3>
-            <UBadge size="md" v-if="index === 3" label="Coming Soon" />
+            <UBadge size="md" v-if="feature.badge" :label="feature.badge" />
           </div>
           <p class="text-wrap-balance text-lg">
             {{ feature.description }}

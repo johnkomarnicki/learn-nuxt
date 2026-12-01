@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const previewModal = ref(false);
+const pricing = usePricing();
 </script>
 
 <template>
@@ -17,7 +18,7 @@ const previewModal = ref(false);
         <iframe
           class="absolute top-0 left-0 w-full h-full shadow rounded-lg"
           src="https://www.youtube.com/embed/RAJZOqr3JZU?si=xCQMa9-L-BUw9_WI"
-          title="YouTube video player"
+          title="Learn Nuxt course preview video"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share "
           referrerpolicy="strict-origin-when-cross-origin"
@@ -26,16 +27,29 @@ const previewModal = ref(false);
       </div>
     </div>
   </LazyUModal>
-  <div class="hero py-24">
+  <header class="hero py-24">
     <div class="container sm:max-w-screen-sm md:max-w-screen-tablet">
       <div class="flex flex-col items-center justify-center">
-        <img class="w-[75px] mb-8" src="/nuxt-icon-white.png" alt="" />
-        <UBadge
-          label="Early Access"
-          variant="outline"
-          size="lg"
-          class="mb-8 shadow-md"
+        <img
+          class="w-[75px] mb-8"
+          src="/nuxt-icon-white.png"
+          alt="Nuxt logo"
+          width="75"
+          height="75"
         />
+        <a
+          v-if="pricing.onSale"
+          :href="pricing.checkoutUrl"
+          target="_blank"
+          class="mb-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-primary bg-primary/10 px-4 py-2 text-center text-sm sm:text-base shadow-md transition hover:bg-primary/20"
+        >
+          <span class="font-bold text-primary">{{ pricing.saleName }}</span>
+          <span>
+            {{ pricing.discountPercent }}% off, now just
+            <span class="font-bold">{{ pricing.formattedPrice }}</span>
+          </span>
+          <span class="font-bold text-primary underline">Grab the deal &rarr;</span>
+        </a>
         <h1
           class="text-wrap-balance text-center text-4xl sm:text-5xl md:text-6xl md:leading-[70px] mb-4 font-bold"
         >
@@ -64,13 +78,12 @@ const previewModal = ref(false);
         <div class="flex gap-2">
           <UButton
             @click="previewModal = !previewModal"
-            target="_blank"
             size="xl"
             variant="outline"
             label="Preview"
           />
           <UButton
-            to="https://john-komarnicki.teachable.com/purchase?product_id=6443243"
+            :to="pricing.checkoutUrl"
             target="_blank"
             size="xl"
             label="Purchase now"
@@ -82,7 +95,9 @@ const previewModal = ref(false);
           <img
             class="w-[75px] rounded-full shadow-md"
             src="/author.png"
-            alt=""
+            alt="John Komarnicki"
+            width="75"
+            height="75"
           />
           <div class="flex flex-col items-center sm:items-start">
             <p class="font-bold text-lg sm:text-2xl">by John Komarnicki</p>
@@ -107,5 +122,5 @@ const previewModal = ref(false);
         </div>
       </div>
     </div>
-  </div>
+  </header>
 </template>

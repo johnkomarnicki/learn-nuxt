@@ -1,11 +1,10 @@
 {
   "name": "nuxt-app",
   "devDependencies": {
-    "@nuxt/devtools": "latest",
+    "@nuxt/devtools": "^2.4.1",
     "@nuxt/image": "^1.9.0",
     "@nuxt/ui": "^2.18.4",
     "@nuxtjs/plausible": "^1.0.2",
-    "@nuxtjs/seo": "^2.2.0",
     "nuxt": "^3.16.0"
   },
   "private": true,
